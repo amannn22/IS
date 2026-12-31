@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027 · For Isha</title>
+  <meta name="description" content="A warm, aesthetic New Year 2027 greeting card made just for Isha." />
+  <meta name="theme-color" content="#FAF6F1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="cover-open">
+  <!-- Subtle floating music toggle (appears after opening card) -->
+  <button id="audio-toggle" type="button" class="music-pill hidden" aria-label="Toggle music">
+    <span id="audio-dot" class="music-dot paused"></span>
+    <span id="audio-label">Play Music</span>
+  </button>
+
+  <!-- =========================================================
+       COVER — GREETING CARD FRONT
+  ========================================================== -->
+  <div id="card-cover" class="card-cover" aria-label="Greeting card cover">
+    <canvas id="cover-sparkles" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <div class="cover-frame">
+      <p class="cover-year">2027</p>
+      <h1 class="cover-title">Happy New Year, <span>Isha</span></h1>
+      <div class="tiny-divider"></div>
+      <p class="cover-note">
+        I made a little keepsake to thank you for being my favourite part of the year — and the one I hope stays in every year to come.
+      </p>
+      <button id="open-card-btn" type="button" class="primary-btn">
+        Open Card <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN GREETING CARD CONTENT
+  ========================================================== -->
+  <main class="page">
+    <!-- Hero Portrait -->
+    <section class="hero reveal">
+      <p class="kicker">For My Favourite Person</p>
+      <h2 class="display-title">
+        New year.<br />
+        <em>Same favourite human.</em>
+      </h2>
+
+      <figure class="hero-card">
+        <img
+          src="public/assets/03-golden-hour-selfie.jpeg"
+          alt="Golden hour together"
+          class="hero-photo"
+        />
+        <figcaption>
+          Some stories are written in books, some in the stars — but my favourite story is the one I get to live with you.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Moments Together (Clean Photo Album + Video) -->
+    <section class="section" id="memories">
+      <div class="section-head reveal">
+        <p class="kicker">Moments We Kept</p>
+        <h2 class="section-title">Little pieces of <em>us</em></h2>
+        <p class="section-desc">
+          Tap any photo to open it full screen or write your own little caption.
+        </p>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+
+      <!-- Clean Featured Video Card -->
+      <div class="video-card reveal">
+        <div class="video-frame">
+          <video
+            id="memory-video"
+            src="public/assets/13-under-the-trees.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+          ></video>
+          <div class="video-controls">
+            <button id="video-play-btn" type="button" class="circle-btn" aria-label="Pause video">❚❚</button>
+            <button id="video-mute-btn" type="button" class="circle-btn" aria-label="Unmute video">🔇</button>
+          </div>
+        </div>
+        <div class="video-caption">
+          <span class="kicker">A Moment in Motion</span>
+          <h3>Under the trees</h3>
+          <p id="video-cap-text">Head on my shoulder, leaves swaying above — pure peace.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Wishes For 2027 -->
+    <section class="section soft-band" id="wishes">
+      <div class="section-head reveal">
+        <p class="kicker">Looking Ahead</p>
+        <h2 class="section-title">Things I want to do with you in <em>2027</em></h2>
+      </div>
+
+      <div id="wishes-grid" class="wishes-grid"></div>
+    </section>
+
+    <!-- Handwritten Letter inside a Clean Cream Envelope -->
+    <section class="section" id="letter">
+      <div class="section-head reveal">
+        <p class="kicker">A Note From The Heart</p>
+        <h2 class="section-title">A little letter <em>for you</em></h2>
+      </div>
+
+      <div id="envelope-wrap" class="envelope-wrap reveal">
+        <button id="open-envelope-btn" type="button" class="envelope">
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-label">For Isha · Open with love</span>
+          <span class="seal" aria-hidden="true">❤</span>
+          <span class="envelope-sub">Tap the seal to read</span>
+        </button>
+      </div>
+
+      <div id="letter-wrap" class="letter-wrap hidden">
+        <div class="letter-card">
+          <div class="letter-head">
+            <span class="kicker">January 1, 2027</span>
+            <div class="letter-tools">
+              <button id="skip-type-btn" type="button" class="link-btn">Show All</button>
+              <button id="edit-letter-btn" type="button" class="soft-pill-btn">Edit Note</button>
+            </div>
+          </div>
+
+          <div id="letter-read">
+            <p id="letter-body" class="letter-body"></p>
+            <div id="letter-foot" class="letter-foot hidden">
+              <span class="signature">Always yours</span>
+              <button id="seal-btn" type="button" class="link-btn">Close Envelope</button>
+            </div>
+          </div>
+
+          <div id="letter-edit" class="hidden">
+            <textarea id="letter-textarea" rows="13" class="letter-textarea"></textarea>
+            <div class="edit-row">
+              <button id="reset-letter-btn" type="button" class="link-btn">Restore Default</button>
+              <button id="save-letter-btn" type="button" class="primary-btn small">Save Note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cheers to 2027 (Soft Confetti & Sparkles) -->
+    <section class="section cheers-band" id="cheers">
+      <canvas id="confetti-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+      <div class="cheers-content reveal">
+        <p class="kicker">Cheers to a New Chapter</p>
+        <h2 class="cheers-title">Hello, <span>2027</span></h2>
+        <p class="cheers-text">
+          New days. New adventures. New memories.<br />
+          And still, my favourite part of every year is having you in it.
+        </p>
+        <button id="sparkle-btn" type="button" class="soft-pill-btn lg">✦ Celebrate</button>
+      </div>
+    </section>
+
+    <!-- Sweet Final Question -->
+    <section class="section question-section" id="question">
+      <div id="hearts-layer" class="hearts-layer" aria-hidden="true"></div>
+      <div class="question-box reveal">
+        <p class="kicker">One Last Thing</p>
+        <h2 class="question-title">
+          Can I save a little space beside you in all the years to come?
+        </h2>
+        <div class="question-actions">
+          <button type="button" class="answer-btn rose" data-choice="yes">Yes, you can ❤️</button>
+          <button type="button" class="answer-btn gold" data-choice="already">You already have it ❤️</button>
+        </div>
+        <div id="answer-msg" class="answer-msg hidden"></div>
+      </div>
+    </section>
+
+    <!-- Closing Keepsake -->
+    <footer class="closing">
+      <div class="closing-card reveal">
+        <img
+          src="public/assets/12-doorway-favourite.jpeg"
+          alt="My favourite photo of us"
+          class="closing-photo"
+        />
+        <div class="closing-copy">
+          <p class="kicker">With All My Love</p>
+          <h2 class="closing-title">Happy New Year 2027, <em>Isha</em></h2>
+          <p class="closing-sub">To every ordinary day, every adventure, and every tomorrow with you.</p>
+          <div class="closing-heart" aria-hidden="true">❤</div>
+          <button id="replay-btn" type="button" class="link-btn">Read Card Again</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Clean Fullscreen Photo Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lb-close" type="button" class="lb-close circle-btn" aria-label="Close">✕</button>
+    <button id="lb-prev" type="button" class="lb-nav prev circle-btn" aria-label="Previous">‹</button>
+    <button id="lb-next" type="button" class="lb-nav next circle-btn" aria-label="Next">›</button>
+
+    <div class="lb-content">
+      <img id="lb-img" alt="" />
+      <div class="lb-caption">
+        <div id="lb-cap-view">
+          <h4 id="lb-title"></h4>
+          <p id="lb-text"></p>
+          <button id="lb-edit-btn" type="button" class="link-btn">Edit caption</button>
+        </div>
+        <div id="lb-cap-edit" class="lb-cap-edit hidden">
+          <input id="lb-input" type="text" placeholder="Write a sweet caption..." />
+          <button id="lb-save-btn" type="button" class="primary-btn small">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
